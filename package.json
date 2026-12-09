@@ -1,0 +1,19 @@
+{
+  "name": "goswift",
+  "version": "1.0.0",
+  "description": "GoSwift – Uganda's video & image driven online marketplace",
+  "private": true,
+  "scripts": {
+    "start": "npx serve . -l 3000",
+    "dev": "npx serve . -l 3000"
+  },
+  "keywords": [
+    "marketplace",
+    "uganda",
+    "video",
+    "affiliate",
+    "mobile-money"
+  ],
+  "author": "GoSwift",
+  "license": "MIT"
+}

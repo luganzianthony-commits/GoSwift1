@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GoSwift – Uganda's Video Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">G</div>
+        GoSwift
+      </div>
+      <nav>
+        <a class="nav-item active" data-page="home">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Discover
+        </a>
+        <a class="nav-item" data-page="dashboard">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Seller / Affiliate
+        </a>
+        <a class="nav-item" data-page="home">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          Saved
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="theme-toggle" onclick="toggleTheme()">
+          <span id="theme-label">Dark Mode</span>
+          <div class="toggle on" id="theme-toggle"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="logo" style="display:none" id="mobile-logo">
+          <div class="logo-icon">G</div>
+          GoSwift
+        </div>
+        <div class="search-wrap">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="search-input" placeholder="Search products, sellers..." />
+        </div>
+        <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme">
+          <svg id="theme-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </header>
+
+      <!-- HOME PAGE -->
+      <div class="page active" id="page-home">
+        <!-- Stories -->
+        <div class="stories-bar" id="stories-bar"></div>
+
+        <!-- Categories -->
+        <div class="categories" id="categories">
+          <button class="cat-pill active" data-cat="all">All</button>
+          <button class="cat-pill" data-cat="Electronics">Electronics</button>
+          <button class="cat-pill" data-cat="Fashion">Fashion</button>
+          <button class="cat-pill" data-cat="Home & Living">Home & Living</button>
+          <button class="cat-pill" data-cat="Vehicles">Vehicles</button>
+          <button class="cat-pill" data-cat="Food & Spices">Food & Spices</button>
+          <button class="cat-pill" data-cat="Services">Services</button>
+        </div>
+
+        <!-- Feed -->
+        <div class="feed" id="feed"></div>
+      </div>
+
+      <!-- DASHBOARD PAGE -->
+      <div class="page" id="page-dashboard">
+        <h1 style="font-size:1.5rem;font-weight:800;margin-bottom:8px;">Seller & Affiliate Hub</h1>
+        <p style="color:var(--text-muted);margin-bottom:24px;">Manage your listings and track earnings</p>
+
+        <div class="dashboard-tabs">
+          <button class="dash-tab active" data-tab="seller">Seller</button>
+          <button class="dash-tab" data-tab="affiliate">Affiliate</button>
+        </div>
+
+        <!-- Seller Tab -->
+        <div id="tab-seller">
+          <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
+            <div style="font-size:2rem;margin-bottom:8px;">📷</div>
+            <div style="font-weight:600;">Upload product video or images</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);margin-top:4px;">MP4, JPG, PNG • Max 30s video</div>
+            <img id="upload-preview" class="upload-preview" alt="Preview" />
+            <input type="file" id="file-input" accept="image/*,video/*" style="display:none" onchange="previewUpload(this)" />
+          </div>
+
+          <div class="form-group">
+            <label>Product Title</label>
+            <input type="text" id="new-title" placeholder="e.g. iPhone 15 Pro Max 256GB" />
+          </div>
+          <div class="form-group">
+            <label>Price (UGX)</label>
+            <input type="number" id="new-price" placeholder="e.g. 4500000" />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="new-desc" placeholder="Describe your product..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>WhatsApp Number (with country code)</label>
+            <input type="tel" id="new-whatsapp" placeholder="2567XXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="new-category">
+              <option>Electronics</option>
+              <option>Fashion</option>
+              <option>Home & Living</option>
+              <option>Vehicles</option>
+              <option>Food & Spices</option>
+              <option>Services</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Affiliate Commission Rate (%)</label>
+            <input type="number" id="new-commission" value="8" min="1" max="30" />
+          </div>
+          <div class="toggle-row">
+            <span>24-Hour Disappearing Promo</span>
+            <div class="toggle" id="promo-toggle" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <button class="btn-primary" onclick="submitProduct()">Publish Listing</button>
+        </div>
+
+        <!-- Affiliate Tab -->
+        <div id="tab-affiliate" style="display:none">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Total Clicks</div>
+              <div class="stat-value">1,248</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Conversions</div>
+              <div class="stat-value">47</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Pending</div>
+              <div class="stat-value gold">UGX 186,000</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Available</div>
+              <div class="stat-value gold">UGX 412,500</div>
+            </div>
+          </div>
+          <h3 style="margin-bottom:12px;font-size:1.1rem;">Recent Referral Activity</h3>
+          <div id="affiliate-activity"></div>
+        </div>
+      </div>
+    </div>
+</div>
+
+<!-- Mobile Bottom Nav -->
+<nav class="bottom-nav">
+    <div class="bottom-nav-item active" data-page="home">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Discover
+    </div>
+    <div class="bottom-nav-item" data-page="dashboard">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Sell
+    </div>
+    <div class="bottom-nav-item" data-page="home">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      Saved
+    </div>
+</nav>
+
+<!-- Buy Modal -->
+<div class="modal-overlay" id="buy-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Secure Checkout</div>
+        <button class="close-btn" onclick="closeModal('buy-modal')">✕</button>
+      </div>
+      <div class="escrow-note">
+        <span>🔒</span>
+        <div>Funds held safely until delivery is confirmed. GoSwift Payment Protection.</div>
+      </div>
+      <div id="buy-product-info" style="margin-bottom:16px;"></div>
+      <div class="form-group">
+        <label>Your Phone Number</label>
+        <input type="tel" id="buyer-phone" placeholder="07XXXXXXXX" />
+      </div>
+      <div class="payment-options">
+        <div class="payment-option selected" data-method="momo" onclick="selectPayment(this)">
+          <div class="payment-icon" style="background:#FFCC00;color:#000;">MTN</div>
+          <div>
+            <div style="font-weight:600;">MTN MoMo</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Mobile Money</div>
+          </div>
+        </div>
+        <div class="payment-option" data-method="airtel" onclick="selectPayment(this)">
+          <div class="payment-icon" style="background:#ED1C24;color:#fff;">Airtel</div>
+          <div>
+            <div style="font-weight:600;">Airtel Money</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Mobile Money</div>
+          </div>
+        </div>
+        <div class="payment-option" data-method="card" onclick="selectPayment(this)">
+          <div class="payment-icon" style="background:#1a1f71;color:#fff;">VISA</div>
+          <div>
+            <div style="font-weight:600;">Card</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Visa / Mastercard</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="confirmPurchase()">Pay Securely</button>
+    </div>
+</div>
+
+<!-- Affiliate Modal -->
+<div class="modal-overlay" id="affiliate-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Share & Earn</div>
+        <button class="close-btn" onclick="closeModal('affiliate-modal')">✕</button>
+      </div>
+      <div class="commission-badge" id="commission-display">Earn 8% · UGX 0</div>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:12px;">Share this unique link. You earn commission on every successful sale.</p>
+      <div class="affiliate-box" id="affiliate-link"></div>
+      <button class="btn-primary" onclick="copyAffiliateLink()">Copy Affiliate Link</button>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
